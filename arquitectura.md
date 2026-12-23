@@ -26,4 +26,10 @@ Caso de contrato propuesto sobre una bifurcación sintética A→B→C/D, con B 
 
 Si el mundo reproduce el mismo extracto de [OSM](https://www.openstreetmap.org/copyright), comparar [Valhalla](https://valhalla.github.io/valhalla/api/turn-by-turn/overview/) y [OSRM](https://project-osrm.org/docs/v5.24.0/api/) locales por cobertura de maniobras y continuidad. Fijar extracto, perfil, proyección y versión. Convertir geometría a metros locales y verificar cada enlace contra el grafo virtual. Rechazar discrepancias. Revisar ODbL y atribución. Los mapas procedurales permanecen en el proveedor nativo.
 
-[Google Maps Routes API](https://developers.google.com/maps/documentation/routes/policies) podría aportar instrucciones, sujeto a restricciones de almacenamiento, visualización, reutilización para ML y costes. Para [Waze mediante Navigation Connect](https://developers.google.com/maps/documentation/navigation/connect/coverage), verificar elegibilidad, cobertura y si permite obtener geometría y maniobras para este uso. No asumir acceso ni equivalencia. Ambas opciones quedan desactivadas. Sin credenciales, consultas de rutas ni envío de datos privados.
+Para experimentos, priorizar MetaDrive y después [Valhalla local con OSM](https://valhalla.github.io/valhalla/api/route/api-reference/) en mundos equivalentes.
+
+### Integraciones conceptuales aisladas
+
+[Routes API](https://developers.google.com/maps/documentation/routes/understand-route-response) puede devolver polilínea y maniobras. [Navigation Connect](https://developers.google.com/maps/documentation/navigation/connect/overview) permite reportar la ruta restante desde Waze y Google Maps para Android. Google Maps para iOS carece de ese reporte. Cualquier integración separada dependería de disponibilidad, permiso, consentimiento, coste y licencia.
+
+Los [términos de Google Maps Platform](https://cloud.google.com/maps-platform/terms) prohíben usar su contenido para entrenar, probar, validar o ajustar modelos de IA. El proyecto excluye contenido de Google y Waze de todas esas etapas, incluidos etiquetas, escenarios y métricas. Sin conexión a esos servicios, credenciales ni envío de datos privados.
