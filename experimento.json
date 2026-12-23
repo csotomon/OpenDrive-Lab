@@ -1,0 +1,11 @@
+{
+  "environment": "MetaDrive",
+  "simulation_only": true,
+  "provider": "native",
+  "variants": ["vision_speed", "vision_speed_route"],
+  "model_seeds": [7, 17, 27],
+  "scenario_ranges_inclusive": {"train": [0, 59], "validation": [60, 79], "test": [80, 99]},
+  "timeout_s": 120,
+  "dt_s": 0.2,
+  "points": 10
+}

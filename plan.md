@@ -1,0 +1,18 @@
+# Backlog por fases
+
+Duraciones orientativas. Solo se ha preparado el diseño. No reservar cómputo. Presupuesto autorizado para esta etapa de cero.
+
+- [x] **F0a · Diseño.** Ejecutar la comprobación del README y revisar que el historial solo contenga archivos del proyecto.
+- [ ] **F0b · Entorno, 1 semana.** Registrar chip, RAM, SO, Python y versiones compatibles. Probar PyTorch CPU y MPS si está disponible en el Mac. En entorno aislado fijar MetaDrive y dependencias. Reiniciar dos veces la semilla 0, capturar un cuadro RGB, avanzar diez pasos con la misma secuencia y cerrar. Aceptar si coinciden ruta y eventos y la posición final difiere menos de 1 cm. Guardar bloqueo de versiones, comandos y registro. Si falla el renderizado probar Linux local. Para cargas intensivas estimar horas GPU y coste a partir del piloto antes de decidir.
+- [ ] **F1 · Datos, 1–2 semanas.** Completar ficha de permisos. Inspeccionar un segmento de comma2k19 y generar demostraciones virtuales con experto versionado. Guardar por ventana viaje, zona, tiempo, imagen, velocidad, condición y posiciones. Rechazar tiempos no crecientes, desfase superior a 50 ms y horizontes incompletos. Informar descartes y cobertura. Separar viajes y zonas antes de cortar ventanas. Auditar también duplicados de mapas por geometría. Aceptar con cero grupos compartidos y manifiesto reproducible. Calcular en notebook la referencia de velocidad constante (x = velocidad × tiempo, y = 0).
+- [ ] **F2 · Modelado, 2–3 semanas.** Entrenar por imitación con pérdida media de distancia por punto. Igualar ventanas, inicialización por semilla, arquitectura y presupuesto entre variantes. Elegir checkpoint por menor ADE de validación. Comparar después un codificador preentrenado si su licencia lo permite. Entregar curvas y pesos identificados por hash. Exigir métricas finitas de cada variante y referencia.
+- [ ] **F3 · Lazo cerrado, 2–3 semanas.** Pasar los casos del contrato de navegación. Congelar configuración y banco con giros a ambos lados, rectas y tráfico variable. Repetir cada semilla de prueba con cada semilla de modelo y variante, mismo tráfico y seguidor. Aceptar informe con 120 filas únicas, fallos incluidos. Evaluar RL aparte solo después de cerrar la comparación principal, usando otros mapas de prueba si se itera.
+- [ ] **F4 · Cierre, 1 semana.** Reproducir una ruta desde un entorno limpio. Entregar demo virtual, informe de errores por maniobra, costes, límites y decisión de continuar. Exigir que otra ejecución reconstruya la tabla desde los registros.
+
+## Medición y decisión
+
+ADE promedia distancias euclídeas por punto y ventana en metros. FDE usa el último punto. Medir ambos en prueba independiente. En simulación, éxito exige alcanzar el carril destino por los enlaces previstos antes de 120 s sin colisión ni salida de vía. Terminar al primer choque, salida, llegada o límite. Registrar causa, desvíos por episodio (entrada a enlace ajeno), tiempo de llegada entre éxitos y porcentaje de episodios con choque o salida por separado.
+
+Propuesta para decidir si ampliar el estudio. Exigir al menos 5 puntos porcentuales más de éxito con ruta, sin aumento en las tasas de choque o salida. Calcular diferencias emparejadas por mapa promediando las tres semillas y reportar intervalo bootstrap del 95 % por mapa (10 000 remuestreos, semilla 7). Si el intervalo de mejora incluye cero, resultado inconcluso. Una hipótesis descartada también completa el estudio. Ningún resultado acredita seguridad vial.
+
+Por ejecución guardar en runs/ el commit, comando, configuración, versiones, hardware, hashes de datos y pesos, semillas, mapa, origen, destino, variante, eventos y métricas. Versionar manifiestos sin datos sensibles y conservar artefactos fuera de Git.
